@@ -85,7 +85,9 @@ async function session(browser) {
   } else if (mode === 'shoot') {
     for (const pair of pairs) {
       const [head, ...actions] = pair.split('|');
-      const [name, p] = head.split('=');
+      // split on the first '=' only, so paths may carry a query string (?project=4)
+      const eq = head.indexOf('=');
+      const name = head.slice(0, eq), p = head.slice(eq + 1);
       if (FRESH) page = await session(browser);
       await open(page, origin + p);
       await page.waitForTimeout(1500);
